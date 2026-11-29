@@ -263,7 +263,13 @@
       object-position: center 20%;
       border-radius: 140px 140px 12px 12px;
       background: #e4d8bd;
+    transition: transform 0.3s ease, filter 0.3s ease;
     }
+
+    .portrait-wrap img:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
 
     .portrait-caption {
       color: #e5f5ff;
@@ -672,7 +678,6 @@
       .instrucao { font-size: 1rem; padding: 12px 14px; }
     }
     @media (prefers-reduced-motion: reduce) { .vaga.proxima .num { animation: none; } }
-    .hero { grid-template-columns: minmax(0, 1fr); }
   </style>
 </head>
 <body>
@@ -713,6 +718,10 @@
           <span>↗ Arte brasileira</span>
         </div>
       </div>
+      <div class="portrait-wrap">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tarsila_do_Amaral%2C_ca._1925.jpg" alt="Retrato de Tarsila do Amaral">
+        <div class="portrait-caption">Tarsila do Amaral · c. 1925</div>
+      </div>
     </section>
 
     <div class="artwork-credit">
@@ -729,6 +738,8 @@
         <div class="estatisticas">
           <span class="estatistica">Acertos: <span id="acertos">0</span>/6</span>
           <span class="estatistica">Tentativas: <span id="tentativas">0</span></span>
+          <span class="estatistica">Recorde: <span id="recorde">6 tentativas</span></span>
+          <span class="estatistica">Pessoas que atingiram o recorde: <span id="recordePessoas">0</span></span>
         </div>
         <div class="botoes">
           <button class="acao" id="reiniciar" type="button">↻ Reiniciar</button>
@@ -744,8 +755,26 @@
     <h2 class="titulo-bloco">👇 Toque no acontecimento</h2>
     <section class="cartas" id="cartas" aria-label="Acontecimentos"></section>
 
-    <p class="rodape">Jornada Modernista • Aprender arte também pode ser divertido.</p>
+    <p class="rodape">Aprender arte também pode ser divertido.</p>
   </main>
+
+   <!-- Tag de áudio sem 'controls' fica totalmente invisível na tela -->
+<audio id="musicaFundo" loop autoplay>
+  <source src="meow_agitado.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("musicaFundo");
+  audio.volume = 0.5; // Ajusta o volume (de 0.0 até 1.0)
+
+  // Tenta tocar automaticamente ao carregar
+  audio.play().catch(() => {
+    // Se o navegador bloquear, toca no primeiro clique em qualquer lugar da página
+    document.addEventListener("click", () => {
+      audio.play();
+    }, { once: true });
+  });
+</script>
 
   <script>
     const TOTAL = 6;
@@ -781,6 +810,9 @@
     const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let ordem = [], proximo = 0, tentativas = 0, bloqueado = false;
+    let recordePessoas = Number(localStorage.getItem("recordePessoasLinhaTempo")) || 0;
+
+document.getElementById("recordePessoas").textContent = recordePessoas;
 
     function embaralhar(l) {
       const r = [...l];
@@ -872,10 +904,17 @@
         document.getElementById("acertos").textContent = proximo;
         msg("🎉 Muito bem! <strong>" + ev.ano + "</strong> — " + ev.fato, "ok");
         if (proximo === TOTAL) {
-          bloqueado = true;
-          instrEl.innerHTML = "🏁 Linha do tempo completa!";
-          setTimeout(mostrarVitoria, 1500);
-        } else {
+    bloqueado = true;
+    instrEl.innerHTML = "🏁 Linha do tempo completa!";
+
+    if (tentativas === 6) {
+        recordePessoas++;
+        localStorage.setItem("recordePessoasLinhaTempo", recordePessoas);
+        document.getElementById("recordePessoas").textContent = recordePessoas;
+    }
+
+    setTimeout(mostrarVitoria, 1500);
+} else {
           marcarProxima();
         }
         if (window.matchMedia("(max-width: 700px)").matches) linhaEl.scrollIntoView({ behavior: semMovimento ? "auto" : "smooth", block: "start" });
@@ -927,8 +966,25 @@
       <span>Elias</span><span>Diogo</span><span>John</span><span>Artur</span><span>Lenylson</span>
     </div>
     <p><strong>Orientador:</strong> Robson Pires</p>
-    <div class="footer-credit">Jornada Modernista · Museu Virtual Tarsila</div>
+    <div class="footer-credit">Museu Virtual Tarsila</div>
   </footer>
+
+  <!-- VLibras: avatar 3D -->
+<div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+    </div>
+</div>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+    new window.VLibras.Widget({
+        rootPath: 'https://vlibras.gov.br/app',
+        avatar: 'icaro',
+        position: 'R'
+    });
+</script>
 
 </body>
 </html>

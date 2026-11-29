@@ -263,7 +263,13 @@
       object-position: center 20%;
       border-radius: 140px 140px 12px 12px;
       background: #e4d8bd;
+      transition: transform 0.3s ease, filter 0.3s ease;
     }
+
+    .portrait-wrap img:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
 
     .portrait-caption {
       color: #e5f5ff;
@@ -718,6 +724,8 @@
         <div class="estatisticas">
           <span class="estatistica">Jogadas: <span id="jogadas">0</span></span>
           <span class="estatistica">Pares: <span id="pares">0</span>/10</span>
+          <span class="estatistica">Recorde: <span id="recorde">10 jogadas</span></span>
+          <span class="estatistica">Pessoas que atingiram o recorde: <span id="recordePessoas">0</span></span>
         </div>
         <div class="botoes">
           <button class="acao" id="reiniciar" type="button">↻ Reiniciar</button>
@@ -729,8 +737,26 @@
 
     <section id="tabuleiro" class="tabuleiro" aria-label="Cartas do jogo da memória"></section>
 
-    <p class="rodape">Jornada Modernista • Aprender arte também pode ser divertido.</p>
+    <p class="rodape">Aprender arte também pode ser divertido.</p>
   </main>
+
+  <!-- Tag de áudio sem 'controls' fica totalmente invisível na tela -->
+<audio id="musicaFundo" loop autoplay>
+  <source src="meow_agitado.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("musicaFundo");
+  audio.volume = 0.5; // Ajusta o volume (de 0.0 até 1.0)
+
+  // Tenta tocar automaticamente ao carregar
+  audio.play().catch(() => {
+    // Se o navegador bloquear, toca no primeiro clique em qualquer lugar da página
+    document.addEventListener("click", () => {
+      audio.play();
+    }, { once: true });
+  });
+</script>
 
   <script>
    const obras = [
@@ -890,9 +916,20 @@
         limparSelecao();
 
         if (pares === obras.length) {
-            mensagem.textContent = "Parabéns! Você encontrou todos os pares em " + jogadas + " jogadas!";
-           exibirVitoria();
-      } else {
+    mensagem.textContent = "Parabéns! Você encontrou todos os pares em " + jogadas + " jogadas!";
+
+    if (jogadas === 10) {
+        let recordePessoas = Number(localStorage.getItem("recordePessoas")) || 0;
+
+        recordePessoas++;
+
+        localStorage.setItem("recordePessoas", recordePessoas);
+
+        document.getElementById("recordePessoas").textContent = recordePessoas;
+    }
+
+    exibirVitoria();
+} else {
           mensagem.textContent = "Muito bem! Você encontrou o par de " + carta.dataset.nome + ".";
         }
       } else {
@@ -959,6 +996,9 @@ function ocultarVitoria() {
     } catch (e) {}
 
     iniciarJogo();
+
+    document.getElementById("recordePessoas").textContent =
+    localStorage.getItem("recordePessoas") || 0;
   </script>
 
   <footer>
@@ -968,8 +1008,25 @@ function ocultarVitoria() {
       <span>Elias</span><span>Diogo</span><span>John</span><span>Artur</span><span>Lenylson</span>
     </div>
     <p><strong>Orientador:</strong> Robson Pires</p>
-    <div class="footer-credit">Jornada Modernista · Museu Virtual Tarsila</div>
+    <div class="footer-credit">Museu Virtual Tarsila</div>
   </footer>
+
+  <!-- VLibras: avatar 3D -->
+<div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
+    </div>
+</div>
+
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>
+    new window.VLibras.Widget({
+        rootPath: 'https://vlibras.gov.br/app',
+        avatar: 'icaro',
+        position: 'R'
+    });
+</script>
 
 </body>
 </html>

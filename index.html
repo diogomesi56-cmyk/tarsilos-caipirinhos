@@ -513,17 +513,66 @@
     /* RODAPÉ */
 
     footer {
-        padding: 40px 20px;
-        text-align: center;
-        background: var(--brand-green);
-        color: #ffffff;
-        line-height: 2;
-    }
+    margin-top: 55px;
+    padding: 38px 6% 32px;
+    color: #ffffff;
+    text-align: center;
+    font-family: 'Manrope', sans-serif;
+    background: linear-gradient(115deg, #14233b 0%, #203b5d 58%, #31577b 100%);
+    border-top: 4px solid #a9dcff;
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -15px 40px #20375218;
+}
 
-    footer h3 { font-family: 'Outfit', sans-serif; font-size: 26px; }
-    footer p { color: rgba(255, 255, 255, 0.8); font-size: 14px; }
-    footer a { color: var(--brand-gold); font-weight: 600; }
+footer h2 {
+    margin: 0 0 18px;
+    color: #e2f4ff;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    letter-spacing: -.03em;
+}
 
+footer p {
+    margin: 9px 0;
+    color: #e8edf6;
+    line-height: 1.8;
+}
+
+footer strong {
+    color: #a9dcff;
+}
+
+.equipe-nomes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px auto 22px;
+    max-width: 760px;
+}
+
+.equipe-nomes span {
+    padding: 8px 16px;
+    color: #f3f8ff;
+    background: #ffffff12;
+    border: 1px solid #a9dcff66;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.footer-credit {
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid #a9dcff44;
+    color: #cbd8e8;
+    font-size: 12px;
+    letter-spacing: .5px;
+}
+
+body.dark footer {
+    background: linear-gradient(115deg, #0c1525, #172944 58%, #203c5d);
+}
     /* RESPONSIVIDADE */
 
     @media (max-width: 900px) {
@@ -1402,9 +1451,22 @@
 </main>
 
 <footer>
-    <h3>Museu Virtual Tarsila</h3>
-    <p>Projeto educativo e cultural focado no Modernismo Brasileiro.</p>
-    <a href="#topo">Voltar ao topo ↑</a>
+    <h2>Equipe do Projeto</h2>
+    <p>Participantes</p>
+
+    <div class="equipe-nomes">
+        <span>Elias</span>
+        <span>Diogo</span>
+        <span>John</span>
+        <span>Artur</span>
+        <span>Lenylson</span>
+    </div>
+
+    <p><strong>Orientador:</strong> Robson Pires</p>
+
+    <div class="footer-credit">
+        Museu Virtual Tarsila
+    </div>
 </footer>
 
 
@@ -1424,6 +1486,24 @@
         <button class="start-btn" id="launchButton" style="width:100%; justify-content:center;">Entrar no Desafio →</button>
     </div>
 </div>
+
+  <!-- Tag de áudio sem 'controls' fica totalmente invisível na tela -->
+<audio id="musicaFundo" loop autoplay>
+  <source src="musica_index.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const audio = document.getElementById("musicaFundo");
+  audio.volume = 0.5; // Ajusta o volume (de 0.0 até 1.0)
+
+  // Tenta tocar automaticamente ao carregar
+  audio.play().catch(() => {
+    // Se o navegador bloquear, toca no primeiro clique em qualquer lugar da página
+    document.addEventListener("click", () => {
+      audio.play();
+    }, { once: true });
+  });
+</script>
 
 <script>
 "use strict";
