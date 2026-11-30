@@ -1273,6 +1273,16 @@ body.dark footer {
     .art-dialog-bottom { bottom: 0; }
 }
 
+/* Efeito de esmaecimento entre as obras */
+.art-dialog-layout {
+    opacity: 1;
+    transition: opacity 0.4s ease;
+}
+
+.art-dialog-layout.trocando {
+    opacity: 0;
+}
+
 </style>
 </head>
 
@@ -1784,14 +1794,22 @@ try { applyTheme(localStorage.getItem("jornada-theme") || "light"); } catch (e) 
     }
 
     function moveWork(direction) {
-        if (visibleWorks.length < 2) return;
+    if (visibleWorks.length < 2) return;
 
+    const layout = document.querySelector(".art-dialog-layout");
+
+    layout.classList.add("trocando");
+
+    setTimeout(() => {
         currentIndex = (
             currentIndex + direction + visibleWorks.length
         ) % visibleWorks.length;
 
         showWork();
-    }
+
+        layout.classList.remove("trocando");
+    }, 600);
+}
 
     function filterWorks(room) {
         activeRoom = room;
@@ -1856,6 +1874,8 @@ try { applyTheme(localStorage.getItem("jornada-theme") || "light"); } catch (e) 
     renderGallery();
 })();
 </script>
+
+<script src="transicao.js"></script>
 
 </body>
 </html>
