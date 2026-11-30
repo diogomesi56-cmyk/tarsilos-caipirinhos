@@ -1565,7 +1565,7 @@ function closeModal() { modal.classList.remove("show"); }
 
 function launchGame() {
     if (selectedGame !== null) {
-        window.location.href = games[selectedGame].file;
+        irPara(games[selectedGame].file);
     }
 }
 

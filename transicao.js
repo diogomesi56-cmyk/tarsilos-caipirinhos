@@ -11,8 +11,8 @@
   var KEY = "jornada-transicao";
 
   // Duração de cada parte da transição
-  var DUR_SAIDA = 600;
-  var DUR_ENTRADA = 900;
+  var DUR_SAIDA = 1000;
+  var DUR_ENTRADA = 1000;
 
   var NOMES = {
     "index.html": "Museu Virtual",
@@ -253,23 +253,25 @@
   });
 
   // Transição ao entrar na página
-  var veio = false;
-
-  try {
-    veio = sessionStorage.getItem(KEY) === "1";
+try {
     sessionStorage.removeItem(KEY);
-  } catch (e) {}
+} catch (e) {}
 
-  ov.querySelector(".nome").textContent = nomeDe(new URL(location.href));
+ov.querySelector(".nome").textContent = nomeDe(new URL(location.href));
 
-  ov.className = (reduz ? "reduz " : "") + "ativo cobrido";
+// Prepara a tela azul
+ov.className = (reduz ? "reduz " : "") + "ativo cobrido";
 
-  window.addEventListener("load", revelar);
-
-  // Segurança caso o evento load já tenha acontecido
-  if (document.readyState === "complete") {
+// Inicia a animação depois que a página carregar
+function iniciarEntrada() {
     revelar();
-  }
+}
+
+if (document.readyState === "complete") {
+    requestAnimationFrame(iniciarEntrada);
+} else {
+    window.addEventListener("load", iniciarEntrada, { once: true });
+}
 
   // Botão voltar do navegador
   window.addEventListener("pageshow", function (e) {
